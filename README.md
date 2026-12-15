@@ -10,7 +10,7 @@
   * JS
   * Node
   * Express
-  * PostgreSQL
+  * SQLite (Node's built-in `node:sqlite`, needs Node 22.5+)
 
 ##### Usage:
 
@@ -21,16 +21,13 @@
 3. `cd` into the repo.
 4. Run `npm install` to install this repo's dependencies.
     * This will create the `node_modules/` folder.
-5. In Postico, create and name your database.
-6. Update `pool.js` to reflect the name you chose for your database.
-7. Modify the `CREATE TABLE` and `INSERT INTO` statements in the `database.sql` file to reflect what you are going to build.
-8. In Postico, connect to the database you created, then use the SQL queries you've modified `database.sql` to:
-  * Create your table.
-  * Populate the table with seed data.
-9. Run `npm start` to start the server with `nodemon`.
+5. Modify the `CREATE TABLE` and `INSERT INTO` statements in `database.sql` to reflect what you are going to build.
+6. The first time the server starts, it creates `lil_crud.sqlite` and runs `database.sql` to build and seed the table.
+  * To reset the database, delete `lil_crud.sqlite` and restart the server.
+7. Run `npm start` to start the server with `nodemon`.
   * Or, kick it old-school and use `node server/server.js`.
-10. Go to `http://localhost:5001`.
-11. Build a CRUD app.
+8. Go to `http://localhost:5001`.
+9. Build a CRUD app.
 
 
 ## GET Functionality:

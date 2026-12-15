@@ -1,9 +1,13 @@
+-- SQLite schema + seed. pool.js runs this automatically the first
+-- time the server starts (when lil_crud.sqlite doesn't exist yet).
+-- To reset: delete lil_crud.sqlite and restart the server.
+
 -- Table Schema Template:
 CREATE TABLE "us" (
-  "id" SERIAL PRIMARY KEY,
+  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "name" VARCHAR(500) NOT NULL,
   "ishungry" BOOLEAN DEFAULT FALSE,
-  "inserted_at" TIMESTAMPTZ NOT NULL DEFAULT now()
+  "inserted_at" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Seed Data Template:
