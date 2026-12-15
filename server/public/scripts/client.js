@@ -17,6 +17,9 @@ function getAndRenderDB() {
       for (const person of response.data) {
         const li = document.createElement('li');
 
+        // A class for style.css, so hungry rows can look hungry:
+        li.className = person.ishungry ? 'hungry' : 'full';
+
         // textContent (not innerHTML) so a name like "<b>hi</b>"
         // shows up as plain text instead of running as HTML:
         const label = document.createElement('span');
@@ -63,6 +66,8 @@ function handleSubmit(event) {
     .then((response) => {
       nameInput.value = '';
       getAndRenderDB();
+      // A new person! Fire the big confetti (see party.js):
+      celebrate('big', ['🦄', '🎉']);
     })
     .catch((error) => {
       console.log('POST /us failed:', error);
@@ -77,6 +82,7 @@ function toggleHungry(id) {
   })
     .then((response) => {
       getAndRenderDB();
+      celebrate('small', ['🍕']);
     })
     .catch((error) => {
       console.log(`PUT /us/${id} failed:`, error);
@@ -159,6 +165,7 @@ function saveName(id, name) {
   })
     .then((response) => {
       getAndRenderDB();
+      celebrate('medium', ['✨']);
     })
     .catch((error) => {
       console.log(`PUT /us/${id}/name failed:`, error);

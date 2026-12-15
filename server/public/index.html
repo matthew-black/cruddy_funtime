@@ -6,21 +6,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./styles/style.css">
   <script defer src="./scripts/axios.js"></script>
+  <script defer src="./scripts/party.js"></script>
   <script defer src="./scripts/client.js"></script>
-  <title>CRUD Starter</title>
+  <title>Who's Hungry?</title>
 </head>
 <body>
-  <h1>CRUD Starter</h1>
+  <!-- Decoration only: emoji that drift up the page behind everything. -->
+  <div id="floaters" aria-hidden="true"></div>
 
-  <form onsubmit="handleSubmit(event)">
-    <input
-      id="nameInput"
-      placeholder="name"
-      required>
-    <button>submit</button>
-  </form>
+  <main class="card">
+    <h1 id="title">Who's Hungry?</h1>
+    <p class="tagline">add your peeps · feed them · rename them · party 🎉</p>
 
-  <ul id="dbList">
-  </ul>
+    <form onsubmit="handleSubmit(event)">
+      <input
+        id="nameInput"
+        placeholder="name"
+        aria-label="name"
+        required>
+      <button>submit</button>
+    </form>
+
+    <ul id="dbList">
+    </ul>
+  </main>
+
+  <!-- Decoration only: one unicorn gallops across the page every so often. -->
+  <div class="galloper" aria-hidden="true">🦄🌈</div>
+
+  <!-- The dance floor. Click a unicorn for confetti. -->
+  <div class="danceFloor">
+    <button class="unicorn dance1" aria-label="dancing unicorn, click for confetti">🦄</button>
+    <button class="unicorn dance2" aria-label="dancing unicorn, click for confetti">🦄</button>
+    <button class="unicorn dance3" aria-label="dancing unicorn, click for confetti">🦄</button>
+    <button class="unicorn dance4" aria-label="dancing unicorn, click for confetti">🦄</button>
+    <button class="unicorn dance5" aria-label="dancing unicorn, click for confetti">🦄</button>
+  </div>
+
+  <!-- The confetti gets drawn on this see-through canvas, on top of everything. -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 </body>
 </html>
