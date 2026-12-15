@@ -7,7 +7,9 @@ const { DatabaseSync } = require('node:sqlite');
 const fs = require('fs');
 const path = require('path');
 
-const DB_FILE = path.join(__dirname, '../../lil_crud.sqlite');
+// Set the DB_FILE environment variable to use a different database file
+// (the smoke test does this so it never touches your real data).
+const DB_FILE = process.env.DB_FILE || path.join(__dirname, '../../lil_crud.sqlite');
 const SCHEMA_FILE = path.join(__dirname, '../../database.sql');
 
 const isNew = !fs.existsSync(DB_FILE);

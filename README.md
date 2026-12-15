@@ -28,6 +28,7 @@
   * Or, kick it old-school and use `node server/server.js`.
 8. Go to `http://localhost:5001`.
 9. Build a CRUD app.
+10. Run `npm test` to smoke-test every route against a throwaway database.
 
 
 ## GET Functionality:
@@ -111,6 +112,30 @@ Remove a person from the "us" table when their "delete" button gets clicked.
   * If no row has that id (`dbResult.rowCount` is 0), send status 404 instead.
 5. 🐻 Now we know that our DELETE request was successful, we call `getAndRenderDB` to refresh the DOM.
 
+
+## EDIT NAME Functionality:
+
+Change a person's name, right there in the list.
+
+🐻 = Client-Side
+🐻‍❄️ = Server-Side
+
+1. 🐻 Render an "edit" button next to each person.
+  * Inside the `getAndRenderDB` function.
+  * Clicking it swaps that person's label for a text input (prefilled with their name), plus "save" and "cancel" buttons.
+  * "cancel" (or the Escape key) puts the row back the way it was.
+2. 🐻 When "save" gets clicked (or Enter gets pressed), send the new name to the server.
+  * Inside a `saveName` function.
+  * `axios` to make the HTTP PUT request to `/us/:id/name`, with a data object like `{name: name}`.
+  * If the input is blank, don't send anything.
+3. 🐻‍❄️ Ask the database to change that row's name.
+  * Inside a `PUT /:id/name` route. The id arrives as `req.params.id`, the name as `req.body.name`.
+  * Trim the name. If it is missing, not a string, or blank, send status 400 and change nothing.
+  * `pool.query(sqlText, sqlValues)` to send an `UPDATE us SET name = $1 WHERE id = $2` SQL query.
+4. 🐻‍❄️ When the `UPDATE` SQL query has succeeded, send status 200 to the client.
+  * If no row has that id (`dbResult.rowCount` is 0), send status 404 instead.
+  * The person's `ishungry` value must not change.
+5. 🐻 Now we know that our PUT request was successful, we call `getAndRenderDB` to refresh the DOM.
 
 ## When Things Go Wrong:
 
