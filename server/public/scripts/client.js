@@ -10,6 +10,10 @@ function getAndRenderDB() {
       // Empty the list first, so refreshing never shows duplicates:
       dbList.innerHTML = '';
 
+      // The list is rebuilt from scratch, so a row that was being
+      // edited is gone now (its unsaved typing is thrown away):
+      cancelOpenEdit = null;
+
       for (const person of response.data) {
         const li = document.createElement('li');
 
@@ -17,6 +21,11 @@ function getAndRenderDB() {
         // shows up as plain text instead of running as HTML:
         const label = document.createElement('span');
         label.textContent = `${person.name} is ${person.ishungry ? 'hungry 🍕' : 'not hungry'}`;
+
+        // Clicking "edit" swaps this row into edit mode (see startEditing):
+        const editButton = document.createElement('button');
+        editButton.textContent = 'edit';
+        editButton.onclick = () => startEditing(li, person);
 
         const toggleButton = document.createElement('button');
         toggleButton.textContent = 'toggle hungry';
@@ -26,7 +35,7 @@ function getAndRenderDB() {
         deleteButton.textContent = 'delete';
         deleteButton.onclick = () => deletePerson(person.id);
 
-        li.append(label, toggleButton, deleteButton);
+        li.append(label, editButton, toggleButton, deleteButton);
         dbList.append(li);
       }
     })
@@ -71,6 +80,88 @@ function toggleHungry(id) {
     })
     .catch((error) => {
       console.log(`PUT /us/${id} failed:`, error);
+    });
+}
+
+// Only one row can be in edit mode at a time. While a row is being
+// edited, this holds a function that puts that row back to normal:
+let cancelOpenEdit = null;
+
+// UPDATE: step 1 of the "EDIT NAME Functionality" plan.
+// Swaps one row's label and buttons for an input, "save" and "cancel".
+function startEditing(li, person) {
+  // If another row is already being edited, put it back first:
+  if (cancelOpenEdit !== null) {
+    cancelOpenEdit();
+  }
+
+  // Remember what the row looks like now, so "cancel" can restore it:
+  const normalContents = Array.from(li.childNodes);
+
+  // Setting .value (not innerHTML) keeps a name like "<b>hi</b>" as plain text:
+  const input = document.createElement('input');
+  input.className = 'editInput';
+  input.value = person.name;
+
+  const saveButton = document.createElement('button');
+  saveButton.textContent = 'save';
+
+  const cancelButton = document.createElement('button');
+  cancelButton.textContent = 'cancel';
+
+  function stopEditing() {
+    li.replaceChildren(...normalContents);
+    cancelOpenEdit = null;
+  }
+
+  function save() {
+    // Name not changed? Nothing to send, so just leave edit mode:
+    if (input.value.trim() === person.name) {
+      stopEditing();
+      return;
+    }
+
+    saveName(person.id, input.value);
+  }
+
+  saveButton.onclick = save;
+  cancelButton.onclick = stopEditing;
+  input.onkeydown = (event) => {
+    if (event.key === 'Enter') {
+      save();
+    } else if (event.key === 'Escape') {
+      stopEditing();
+    }
+  };
+
+  li.replaceChildren(input, saveButton, cancelButton);
+  cancelOpenEdit = stopEditing;
+
+  // Put the cursor in the input with the old name selected,
+  // so typing replaces it straight away:
+  input.focus();
+  input.select();
+}
+
+// UPDATE: steps 2 and 5 of the "EDIT NAME Functionality" plan.
+function saveName(id, name) {
+  name = name.trim();
+
+  // Blank name? Don't send anything (the row stays in edit mode):
+  if (name === '') {
+    return;
+  }
+
+  axios({
+    method: 'PUT',
+    url: `/us/${id}/name`,
+    data: { name: name },
+  })
+    .then((response) => {
+      getAndRenderDB();
+    })
+    .catch((error) => {
+      console.log(`PUT /us/${id}/name failed:`, error);
     });
 }
 

@@ -9,3 +9,8 @@ li {
 li button {
   margin-left: 0.5rem;
 }
+
+/* The text input a row shows while its name is being edited: */
+.editInput {
+  width: 12rem;
+}

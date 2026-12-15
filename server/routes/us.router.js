@@ -53,6 +53,28 @@ router.put('/:id', (req, res) => {
     });
 });
 
+// PUT /us/:id/name - - -  Change one person's name.
+router.put('/:id/name', (req, res) => {
+  const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+
+  if (name === '') {
+    res.sendStatus(400);
+    return;
+  }
+
+  const sqlText = 'UPDATE us SET name = $1 WHERE id = $2';
+  const sqlValues = [name, req.params.id];
+
+  pool.query(sqlText, sqlValues)
+    .then((dbResult) => {
+      res.sendStatus(dbResult.rowCount === 0 ? 404 : 200);
+    })
+    .catch((dbError) => {
+      console.log('PUT /us/:id/name failed:', dbError);
+      res.sendStatus(500);
+    });
+});
+
 // DELETE /us/:id - - - - - Delete one person.
 router.delete('/:id', (req, res) => {
   const sqlText = 'DELETE FROM us WHERE id = $1';
