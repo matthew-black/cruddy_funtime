@@ -67,3 +67,53 @@ Collect a name from the user, then send it to the server and insert it into the 
   * Gonna need to do the ol' `pool.query(sqlText, sqlValues)` trick. 🙂
 4. 🐻‍❄️ When the `INSERT INTO` SQL query has succeeded, send status 201 to the client.
 5. 🐻 Now we know that our POST request was successful, we call our `getAndRender` function to refresh the DOM with our database data.
+  * Bonus: if the name is blank, the server sends status 400 and inserts nothing.
+
+
+## PUT Functionality:
+
+Flip a person's `ishungry` value when their "toggle hungry" button gets clicked.
+
+🐻 = Client-Side
+🐻‍❄️ = Server-Side
+
+1. 🐻 Render a "toggle hungry" button next to each person.
+  * Inside the `getAndRenderDB` function.
+  * Each button knows the `id` of the person it belongs to.
+2. 🐻 When a toggle button gets clicked, tell the server which person to update.
+  * Inside a `toggleHungry` function.
+  * `axios` to make the HTTP PUT request to `/us/:id`.
+3. 🐻‍❄️ Ask the database to flip that row's `ishungry` value.
+  * Inside a PUT route. The id arrives as `req.params.id`.
+  * `pool.query(sqlText, sqlValues)` to send an `UPDATE us SET ishungry = NOT ishungry WHERE id = $1` SQL query.
+4. 🐻‍❄️ When the `UPDATE` SQL query has succeeded, send status 200 to the client.
+  * If no row has that id (`dbResult.rowCount` is 0), send status 404 instead.
+5. 🐻 Now we know that our PUT request was successful, we call `getAndRenderDB` to refresh the DOM.
+
+
+## DELETE Functionality:
+
+Remove a person from the "us" table when their "delete" button gets clicked.
+
+🐻 = Client-Side
+🐻‍❄️ = Server-Side
+
+1. 🐻 Render a "delete" button next to each person.
+  * Inside the `getAndRenderDB` function.
+  * Each button knows the `id` of the person it belongs to.
+2. 🐻 When a delete button gets clicked, tell the server which person to delete.
+  * Inside a `deletePerson` function.
+  * `axios` to make the HTTP DELETE request to `/us/:id`.
+3. 🐻‍❄️ Ask the database to delete that row.
+  * Inside a DELETE route. The id arrives as `req.params.id`.
+  * `pool.query(sqlText, sqlValues)` to send a `DELETE FROM us WHERE id = $1` SQL query.
+4. 🐻‍❄️ When the `DELETE` SQL query has succeeded, send status 200 to the client.
+  * If no row has that id (`dbResult.rowCount` is 0), send status 404 instead.
+5. 🐻 Now we know that our DELETE request was successful, we call `getAndRenderDB` to refresh the DOM.
+
+
+## When Things Go Wrong:
+
+* 🐻‍❄️ Every route has a `.catch` that logs the error and sends status 500.
+* 🐻 Every `axios` call has a `.catch` that logs the error, so a failed request never fails silently.
+* 🐻 `getAndRenderDB` empties the list before rendering, so refreshing never shows duplicates.
