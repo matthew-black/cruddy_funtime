@@ -12,10 +12,12 @@
 <body>
   <h1>CRUD Starter</h1>
 
-  <form>
+  <form onsubmit="handleSubmit(event)">
     <input
-      placeholder="name">
-    <button onclick="handleSubmit(event)">submit</button>
+      id="nameInput"
+      placeholder="name"
+      required>
+    <button>submit</button>
   </form>
 
   <ul id="dbList">

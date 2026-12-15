@@ -2,7 +2,7 @@ const express = require('express');
 
 const usRouter = require('./routes/us.router.js');
 
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
 const app = express();
 

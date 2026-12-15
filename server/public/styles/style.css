@@ -1,3 +1,11 @@
 body {
   background-color: #fbf0f0;
 }
+
+li {
+  margin: 0.5rem 0;
+}
+
+li button {
+  margin-left: 0.5rem;
+}

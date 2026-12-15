@@ -65,9 +65,9 @@ Collect a name from the user, then send it to the server and insert it into the 
   * Inside a POST route.
   * `pool.query` to send a `INSERT INTO` SQL query.
   * Gonna need to do the ol' `pool.query(sqlText, sqlValues)` trick. 🙂
+  * If the name is blank, send status 400 and insert nothing.
 4. 🐻‍❄️ When the `INSERT INTO` SQL query has succeeded, send status 201 to the client.
 5. 🐻 Now we know that our POST request was successful, we call our `getAndRender` function to refresh the DOM with our database data.
-  * Bonus: if the name is blank, the server sends status 400 and inserts nothing.
 
 
 ## PUT Functionality:
